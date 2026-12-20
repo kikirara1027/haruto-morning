@@ -51,10 +51,16 @@ function historyDays(){
  }
  return [...result].sort();
 }
+// Estimated one-time recovery floor; do not invent individual completed dates.
+const recoveryThrough='2026-12-20', recoveryFloor=7;
+function recoveryTarget(known){
+ const past=known.filter(d=>d<=recoveryThrough).length;
+ return Math.max(recoveryFloor,past)+known.length-past;
+}
 function reconcileGrowth(){
  const known=historyDays(),before=growthTotal();
  pet.days=known;
- while(growthTotal()<known.length)growOne();
+ while(growthTotal()<recoveryTarget(known))growOne();
  write(pk,pet);
  return growthTotal()>before;
 }
@@ -165,7 +171,7 @@ const points=[[17,24],[82,19],[10,63],[87,67],[32,8],[69,7],[27,87],[74,87]],spa
 const sparks=points.slice(0,sparkCount).map(([x,y],i)=>'<span style="left:'+x+'%;top:'+y+'%;--twist:'+(i%2?15:-12)+'deg">'+(i%3===0?'✨':'✦')+'</span>').join('');
 const creature=finishedToday?'<span class="pet-grown">'+face+'</span><span class="pet-new-egg">🥚</span>':n<3?'<span class="pet-shell '+(n===2?'cracked':'')+'">'+(n>0?'<span class="egg-split"></span>':'')+(n===2?'<span class="egg-branch"></span><span class="egg-branch2"></span>':'')+'</span>':'<span class="pet-grown">'+face+'</span>';
 const progressN=finishedToday?14:n;
-const box=document.createElement('section');box.className='petbox';box.innerHTML=`<h2>モンスターいくせい</h2>${growthRoadmap(n,finishedToday)}<div class="pet-stage ${n>=3||finishedToday?'has-aura':''}" style="--egg-color:${n===2?color:'#e5c39c'};--aura:${color};--glow:${finishedToday?1:Math.min(.9,.25+n*.05)};--pet-size:${size}px"><div class="pet-sparkles" aria-hidden="true">${sparks}</div><div class="petegg petmotion" role="button" tabindex="0" aria-label="モンスターをタッチ">${creature}</div></div><p class="pet-growth-msg">${finishedToday?'🏆 さいしゅうしんか！ あたらしい たまごを ゲット！':growthMessages[n]}</p><h2>${full?'🎉 きょうも ぜんぶクリア！':'きょうも そだてよう！'}</h2><div class="pet-track" style="--track-color:${color}" aria-label="${progressN}/14 にち クリア">${Array.from({length:14},(_,i)=>'<span class="pet-tick '+(i<progressN?'filled ':'')+([2,6,13].includes(i)?'milestone':'')+'"></span>').join('')}</div><p>${finishedToday?'14/14 にち クリア！ あたらしい たまご 0/14':n+'/14 にち ・ つぎまで あと '+(goal-n)+' にち'}</p><h2>8しゅるいの モンスター</h2>${collection()}<button class="petbook">📖 ずかん ${new Set(pet.book).size}/8</button><details><summary>おうちの人：成長記録の確認・復元</summary><p>ぜんぶクリアした記録：累計 ${growthTotal()} 日</p><p>記録された日：${pet.days.length?pet.days.join('、'):'この端末に記録が見つかりません'}</p><button class="petrestore">記録にない全クリア日を追加</button></details><details><summary>おうちの人：メール設定</summary><p id="petmailstatus">${mailStatus()}</p><button class="petsetup">合言葉を設定</button><button class="petretry">今日のメールを再送</button></details>`;app.querySelector('h1').insertAdjacentHTML('afterend',dailyStars());app.querySelector('.daily-stars').after(box);const e=box.querySelector('.petegg');e.onclick=()=>{e.classList.remove('petmotion','petjump');void e.offsetWidth;e.classList.add('petjump');setTimeout(()=>{e.classList.remove('petjump');e.classList.add('petmotion')},1500)};e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')e.click()};box.querySelector('.petbook').onclick=book;box.querySelector('.petrestore').onclick=restoreGrowthDates;box.querySelector('.petsetup').onclick=setup;box.querySelector('.petretry').onclick=()=>{if(confirm('重複して届く可能性があります。再送しますか？'))sendMail(true)};if(full)sendMail()};home();
+const box=document.createElement('section');box.className='petbox';box.innerHTML=`<h2>モンスターいくせい</h2>${growthRoadmap(n,finishedToday)}<div class="pet-stage ${n>=3||finishedToday?'has-aura':''}" style="--egg-color:${n===2?color:'#e5c39c'};--aura:${color};--glow:${finishedToday?1:Math.min(.9,.25+n*.05)};--pet-size:${size}px"><div class="pet-sparkles" aria-hidden="true">${sparks}</div><div class="petegg petmotion" role="button" tabindex="0" aria-label="モンスターをタッチ">${creature}</div></div><p class="pet-growth-msg">${finishedToday?'🏆 さいしゅうしんか！ あたらしい たまごを ゲット！':growthMessages[n]}</p><h2>${full?'🎉 きょうも ぜんぶクリア！':'きょうも そだてよう！'}</h2><h2>8しゅるいの モンスター</h2>${collection()}<button class="petbook">📖 ずかん ${new Set(pet.book).size}/8</button><details><summary>おうちの人：成長記録の確認・復元</summary><p>ぜんぶクリアした記録：累計 ${growthTotal()} 日</p><p>過去のがんばり：${recoveryFloor}日分を目安に復元（12月20日まで・日付は未確認）</p><p>日付が確認できた記録：${pet.days.length?pet.days.join('、'):'この端末には日付の記録がありません'}</p><button class="petrestore">記録にない全クリア日を追加</button></details><details><summary>おうちの人：メール設定</summary><p id="petmailstatus">${mailStatus()}</p><button class="petsetup">合言葉を設定</button><button class="petretry">今日のメールを再送</button></details>`;app.querySelector('h1').insertAdjacentHTML('afterend',dailyStars());app.querySelector('.daily-stars').after(box);const e=box.querySelector('.petegg');e.onclick=()=>{e.classList.remove('petmotion','petjump');void e.offsetWidth;e.classList.add('petjump');setTimeout(()=>{e.classList.remove('petjump');e.classList.add('petmotion')},1500)};e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')e.click()};box.querySelector('.petbook').onclick=book;box.querySelector('.petrestore').onclick=restoreGrowthDates;box.querySelector('.petsetup').onclick=setup;box.querySelector('.petretry').onclick=()=>{if(confirm('重複して届く可能性があります。再送しますか？'))sendMail(true)};if(full)sendMail()};home();
 })();
 
 if(Number.isInteger(resumeTask)&&progress.tasks[resumeTask])start(resumeTask);
