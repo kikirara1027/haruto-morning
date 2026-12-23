@@ -57,8 +57,8 @@ main{max-width:1280px}.lesson{display:flex;flex-direction:column;gap:6px}.lesson
 .lesson .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lesson .choices button{font-size:clamp(36px,7vw,80px);line-height:1.12;min-width:0;min-height:105px;padding:8px;overflow-wrap:anywhere}.lesson.vision .choices button{font-size:clamp(70px,13vw,140px)}.lesson.sequence #visual{display:none}.lesson.sequence .choices{grid-template-columns:repeat(5,minmax(0,1fr))}.lesson.sequence .choices button{font-size:clamp(36px,8vw,100px);min-height:110px}.lesson.math #visual{font-size:clamp(40px,7vw,90px)}.lesson.math .choices button{font-size:clamp(28px,5vw,60px)}
 .lesson #feedback{min-height:30px;font-size:26px}.lesson .lesson-back{font-size:18px;min-height:44px;padding:8px;align-self:center}
 @media(orientation:landscape){main{padding:8px 12px}.lesson{gap:4px}.lesson #prompt{font-size:clamp(22px,5vh,36px)}.lesson #visual{font-size:clamp(90px,27vh,210px);margin:0}.lesson .reading{font-size:clamp(30px,7vh,60px)}.lesson .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lesson .choices button{font-size:clamp(34px,min(7vw,10vh),84px);min-height:clamp(78px,21vh,170px)}.lesson.vision .choices button{font-size:clamp(62px,16vh,150px)}.lesson.sequence .choices{grid-template-columns:repeat(5,minmax(0,1fr))}.lesson.sequence .choices button{min-height:28vh}.lesson.math #visual{font-size:clamp(44px,12vh,90px)}.lesson.math .choices button{font-size:clamp(26px,7vh,60px)}}
-</style><main id="app"></main><script>
-const app=document.querySelector('#app'), names=['👀 めのトレーニング','🐻 ひらがな','🚀 カタカナ','🌳 かんじ','🍎 かずであそぼう'],limits=[5,5,5,3,3],colors=['#d9edff','#dcf8dc','#fff0c7','#f9def0','#e9e0ff'];const words=[['🍎','りんご'],['🐶','いぬ'],['🐱','ねこ'],['🐘','ぞう'],['🍌','ばなな'],['🐰','うさぎ'],['🚗','くるま'],['🐟','さかな'],['🍓','いちご'],['🐻','くま'],['🌷','はな'],['🐢','かめ']];const kan=[['山','やま','⛰️'],['川','かわ','🏞️'],['木','き','🌳'],['月','つき','🌙'],['口','くち','👄'],['目','め','👁️'],['手','て','✋'],['雨','あめ','🌧️'],['犬','いぬ','🐶'],['花','はな','🌷']];const hira='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';const kata='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';const shuffle=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)],opts=(v,a)=>shuffle([v,...shuffle([...new Set(a)].filter(x=>x!==v)).slice(0,2)]);const date=()=>new Date().toLocaleDateString('sv-SE');let key='haruto-'+date(),done=[],days=[];try{done=JSON.parse(localStorage.getItem(key)||'[]');days=JSON.parse(localStorage.getItem('haruto-days')||'[]')}catch(e){}let g=0,i=0,qs=[],busy=false,progress=readProgress(),pendingTimer;const resumeTask=progress.active;let storageWarned=false;function readProgress(){try{return JSON.parse(localStorage.getItem(key+'-progress-v1'))||{tasks:{},active:null}}catch{return{tasks:{},active:null}}}function save(){try{localStorage.setItem(key,JSON.stringify(done));localStorage.setItem('haruto-days',JSON.stringify(days));localStorage.setItem(key+'-progress-v1',JSON.stringify(progress))}catch(e){if(!storageWarned){storageWarned=true;alert('記録を保存できません。ブラウザの保存設定を確認してください。')}}}function checkpoint(){progress.tasks[g]={qs,i};progress.active=g;save()}function btn(t,f,parent=app){let b=document.createElement('button');b.textContent=t;b.onclick=f;parent.append(b);return b}function home(){clearTimeout(pendingTimer);if(key!=='haruto-'+date()){key='haruto-'+date();try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){done=[]}progress=readProgress()}progress.active=null;save();app.innerHTML='<h1>☀️ はるとの あさのミッション</h1><p>きょうも ぼうけんに いこう！</p><div class="big">'+(done.length===5?'🏆':'🥚')+'</div><h2>'+done.length+' / 5 クリア</h2><div id="grid"></div>';names.forEach((n,j)=>{let b=btn(n+(done.includes(j)?' ⭐ クリア！':progress.tasks[j]?'（つづきから '+progress.tasks[j].i+'/'+progress.tasks[j].qs.length+'）':' ☆'),()=>start(j),document.querySelector('#grid'));b.style.background=colors[j];if(done.includes(j))b.classList.add('mission-done')});if(done.length===5){app.insertAdjacentHTML('beforeend','<h2>ぜんぶ クリア！ はなまる！</h2>');if(!days.includes(date())){days.push(date());save()} }app.insertAdjacentHTML('beforeend','<p>ぼうけんした ひ：'+days.length+' にち　'+(days.length>=3?'🐉':'🥚')+'</p>')}
+</style><main id="app"></main><script type="text/plain" id="morning-source">
+const app=document.querySelector('#app'), names=['👀 めのトレーニング','🐻 ひらがな','🚀 カタカナ','🌳 かんじ','🍎 かずであそぼう'],limits=[5,5,5,3,3],colors=['#d9edff','#dcf8dc','#fff0c7','#f9def0','#e9e0ff'];const words=[['🍎','りんご'],['🐶','いぬ'],['🐱','ねこ'],['🐘','ぞう'],['🍌','ばなな'],['🐰','うさぎ'],['🚗','くるま'],['🐟','さかな'],['🍓','いちご'],['🐻','くま'],['🌷','はな'],['🐢','かめ']];const kan=[['山','やま','⛰️'],['川','かわ','🏞️'],['木','き','🌳'],['月','つき','🌙'],['口','くち','👄'],['目','め','👁️'],['手','て','✋'],['雨','あめ','🌧️'],['犬','いぬ','🐶'],['花','はな','🌷']];const hira='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';const kata='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';const shuffle=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)],opts=(v,a)=>shuffle([v,...shuffle([...new Set(a)].filter(x=>x!==v)).slice(0,2)]);const date=()=>new Date().toLocaleDateString('sv-SE');let key='haruto-'+date(),done=[],days=[];try{done=JSON.parse(window.morningStore.get(key)||'[]');days=JSON.parse(window.morningStore.get('haruto-days')||'[]')}catch(e){}let g=0,i=0,qs=[],busy=false,progress=readProgress(),pendingTimer;const resumeTask=progress.active;let storageWarned=false;function readProgress(){try{return JSON.parse(window.morningStore.get(key+'-progress-v1'))||{tasks:{},active:null}}catch{return{tasks:{},active:null}}}function save(){try{window.morningStore.set(key,JSON.stringify(done));window.morningStore.set('haruto-days',JSON.stringify(days));window.morningStore.set(key+'-progress-v1',JSON.stringify(progress))}catch(e){if(!storageWarned){storageWarned=true;alert('記録を保存できません。ブラウザの保存設定を確認してください。')}}}function checkpoint(){progress.tasks[g]={qs,i};progress.active=g;save()}function btn(t,f,parent=app){let b=document.createElement('button');b.textContent=t;b.onclick=f;parent.append(b);return b}function home(){clearTimeout(pendingTimer);if(key!=='haruto-'+date()){key='haruto-'+date();try{done=JSON.parse(window.morningStore.get(key)||'[]')}catch(e){done=[]}progress=readProgress()}progress.active=null;save();app.innerHTML='<h1>☀️ はるとの あさのミッション</h1><p>きょうも ぼうけんに いこう！</p><div class="big">'+(done.length===5?'🏆':'🥚')+'</div><h2>'+done.length+' / 5 クリア</h2><div id="grid"></div>';names.forEach((n,j)=>{let b=btn(n+(done.includes(j)?' ⭐ クリア！':progress.tasks[j]?'（つづきから '+progress.tasks[j].i+'/'+progress.tasks[j].qs.length+'）':' ☆'),()=>start(j),document.querySelector('#grid'));b.style.background=colors[j];if(done.includes(j))b.classList.add('mission-done')});if(done.length===5){app.insertAdjacentHTML('beforeend','<h2>ぜんぶ クリア！ はなまる！</h2>');if(!days.includes(date())){days.push(date());save()} }app.insertAdjacentHTML('beforeend','<p>ぼうけんした ひ：'+days.length+' にち　'+(days.length>=3?'🐉':'🥚')+'</p>')}
 function start(j){clearTimeout(pendingTimer);if(key!=='haruto-'+date())home();g=j;let prev=progress.tasks[j];if(prev&&Array.isArray(prev.qs)&&prev.i<prev.qs.length){i=prev.i;qs=prev.qs;checkpoint();show();return}i=0;qs=[];if(j===0){let shapes=['★','●','▲','◆','■','♥','⬟'];qs=Array.from({length:5},(_,k)=>{let v=pick(shapes);return k===4?{seq:true}:{t:'おなじ かたちを さがそう',v,a:opts(v,shapes),c:v}})}if(j===1)qs=shuffle(words).slice(0,5).map(([v,c])=>({t:'えに あう ことばは？',v,c,a:opts(c,words.map(w=>w[1]))}));if(j===2){const kw=[['🍌','ばなな','バナナ'],['🍅','とまと','トマト'],['🍈','めろん','メロン'],['🚌','ばす','バス'],['🐨','こあら','コアラ'],['🦁','らいおん','ライオン'],['🍋','れもん','レモン'],['🍞','ぱん','パン'],['🐼','ぱんだ','パンダ'],['🚕','たくしー','タクシー']];qs=shuffle(kw).slice(0,5).map(([v,h,c])=>({t:'えに あう カタカナは？',v,h,c,a:opts(c,kw.map(w=>w[2]))}))}if(j===3)qs=shuffle(kan).slice(0,3).map(([c,h,v])=>({t:'えに あう かんじは？',v,h,c,a:opts(c,kan.map(w=>w[0]))}));if(j===4)qs=Array.from({length:3},(_,k)=>({math:true,add:k===1,n:3+Math.floor(Math.random()*4),m:1+Math.floor(Math.random()*2)}));checkpoint();show()}
 function next(){if(i>=qs.length)home();else show()}function show(){busy=false;let q=qs[i];app.innerHTML='<section class="lesson '+(q.seq?'sequence':q.math?'math':g===0?'vision':'words')+'"><p>'+names[g]+'　'+(i+1)+' / '+qs.length+'</p><div class="bar"><div style="width:'+i/qs.length*100+'%"></div></div><h2 id="prompt"></h2><div id="visual" class="big"></div><div id="choices" class="choices"></div><p id="feedback" aria-live="polite"></p></section>';let p=document.querySelector('#prompt'),v=document.querySelector('#visual'),c=document.querySelector('#choices'),f=document.querySelector('#feedback');function win(){if(busy)return;busy=true;clearRetry();f.textContent='⭐ すごい！ せいかい！';i++;if(i>=qs.length){if(!done.includes(g))done.push(g);delete progress.tasks[g];progress.active=null;save()}else checkpoint();c.querySelectorAll('button').forEach(b=>b.disabled=true);pendingTimer=setTimeout(next,230)}function showRetry(){
  if(!q.retryChoice)return;
@@ -68,7 +68,7 @@ function next(){if(i>=qs.length)home();else show()}function show(){busy=false;le
 function clearRetry(){delete q.retryChoice;c.querySelectorAll('button').forEach(b=>b.classList.remove('retry-correct','retry-wrong'));f.textContent=''}
 function wrong(chosen,correct){
  if(busy)return;
- try{let k='haruto-errors-'+date(),r=JSON.parse(localStorage.getItem(k)||'{}');(r[names[g]]??=[]).push(q.c||q.t||(q.math?'りんごの数':'数字の順番'));localStorage.setItem(k,JSON.stringify(r))}catch(e){}
+ try{let k='haruto-errors-'+date(),r=JSON.parse(window.morningStore.get(k)||'{}');(r[names[g]]??=[]).push(q.c||q.t||(q.math?'りんごの数':'数字の順番'));window.morningStore.set(k,JSON.stringify(r))}catch(e){}
  const answer=String(correct),picked=String(chosen);
  if(q.retryChoice?.correct!==answer)q.retryChoice={correct:answer,wrong:[]};
  if(!q.retryChoice.wrong.includes(picked))q.retryChoice.wrong.push(picked);
@@ -79,8 +79,8 @@ if(q.seq){p.textContent='1から 5まで じゅんばんに タッチ！';q.seqN
 const isY=typeof db!=='undefined' && typeof today==='function';
 const who=isY?'大和':'陽人', dateNow=()=>isY?today():date();
 const url='https://script.google.com/macros/s/AKfycbxUOpz-QUvekbOJSntqL0IN0I0N9ICF_Us1WRpmDM3drtGHzS3uGBGtlZFESakdjj8pyw/exec';
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const read=(k,d)=>{try{return JSON.parse(window.morningStore.get(k))??d}catch{return d}};
+const write=(k,v)=>window.morningStore.set(k,JSON.stringify(v));
 const types=[['炎','🐣','🐲','🐉'],['水','🐟','🐠','🐬'],['雷','🐱','🐯','🦁'],['草','🐛','🦎','🦖'],['風','🐤','🐦','🦅'],['氷','🐶','🦊','🐺'],['光','🐴','🦌','🦄'],['闇','🐭','🦉','🦇']];
 const pk='morning-pet-v3-'+who, mk='morning-mail-v3-'+who;
 
@@ -117,8 +117,7 @@ function historyDays(){
  }else{
   (Array.isArray(days)?days:[]).forEach(add);
   const oldDays=read('haruto-days',[]);if(Array.isArray(oldDays))oldDays.forEach(add);
-  for(let i=0;i<localStorage.length;i++){
-   const k=localStorage.key(i);if(!k||!k.startsWith('haruto-'))continue;
+  for(const k of window.morningStore.keys()){if(!k||!k.startsWith('haruto-'))continue;
    const d=normalizeGrowthDay(k.slice(7));if(d&&allDoneList(read(k,[]),5))add(d);
   }
  }
@@ -159,6 +158,18 @@ function restoreGrowthDates(){
  if(!confirm(missing.join('、')+' の成長記録を追加しますか？'))return;
  pet.days=[...new Set([...pet.days,...missing])].sort();while(growthTotal()<pet.days.length)growOne();write(pk,pet);home();
 }
+function recoverConfirmedFirstMonster(){
+ const now=normalizeGrowthDay(dateNow());
+ if(!now||now<'2026-12-24'||pet.confirmedRecovery20261224)return;
+ // Parent confirmed both dates were completed. Preserve any larger existing state.
+ pet.days=[...new Set([...historyDays(),'2026-12-23','2026-12-24'])].sort();
+ const known=pet.days;
+ if(!pet.encouragement20261222)pet.encouragement20261222={appliedOn:'2026-12-22',points:Math.max(0,15-(recoveryTarget(known))),bookBefore:0,recovered:true};
+ while(growthTotal()<15)growOne();
+ pet.confirmedRecovery20261224=true;
+ write(pk,pet);
+}
+recoverConfirmedFirstMonster();
 reconcileGrowth();
 const style=document.createElement('style');style.textContent=`@keyframes petWiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-5px)}}@keyframes petJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}.petmotion{animation:petWiggle 1.3s infinite;display:inline-block;cursor:pointer}.petjump{animation:petJump .5s 3}.petbox{text-align:center;background:linear-gradient(135deg,#fff3c9,#dff5ff);padding:16px;border-radius:20px;margin:12px 0}.petbox button{font-size:18px;margin:6px}.petegg{position:relative;font-size:88px;line-height:1.2}.petcrack{position:absolute;left:50%;top:45%;font-size:34px;color:#79543a;transform:translate(-50%,-50%)}@media(prefers-reduced-motion:reduce){.petmotion,.petjump{animation:none}}
 .pet-stage{margin:10px auto 0;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;padding:8px 0}
@@ -214,11 +225,11 @@ const style=document.createElement('style');style.textContent=`@keyframes petWig
 @media(max-width:460px){.pet-types{gap:5px}.pet-type{border-radius:10px;padding:6px 1px}.pet-type .type-status{font-size:11px}}
 `;document.head.append(style);
 let sending=false;
-function completed(){return isY?day.tasks.every(t=>t?.done):done.length===5}
+function completed(){return isY?(day.confirmedComplete||day.tasks.every(t=>t?.done)):done.length===5}
 function reportText(){return who+'の朝ミッション完了\n'+(isY?summary(day,dateNow()):dateNow()+'\n'+names.map(n=>n+'：クリア').join('\n')+'\n'+Object.entries(read('haruto-errors-'+dateNow(),{})).map(([k,v])=>k+'：'+v.join('、')).join('\n'))}
-async function sendMail(force=false){if(!completed()||sending)return;const d=dateNow(),sent=read(mk,{});if(sent[d]&&!force)return;const secret=localStorage.getItem('morningSecret');if(!secret)return;sending=true;try{await fetch(url,{method:'POST',mode:'no-cors',body:new URLSearchParams({secret,result:reportText()})});sent[d]=true;write(mk,sent)}catch(e){console.warn('mail request failed',e)}finally{sending=false;const el=document.getElementById('petmailstatus');if(el)el.textContent=mailStatus()}}
-function mailStatus(){return !localStorage.getItem('morningSecret')?'メール：初回設定が必要':read(mk,{})[dateNow()]?'メール：送信リクエスト済み（受信は未確認）':'メール：全クリア後に自動送信'}
-function setup(){const s=prompt('お母さん：以前設定した合言葉を入力');if(s){localStorage.setItem('morningSecret',s);sendMail();home()}}
+async function sendMail(force=false){if(!completed()||sending)return;const d=dateNow(),sent=read(mk,{});if(sent[d]&&!force)return;const secret=window.morningStore.get('morningSecret');if(!secret)return;sending=true;try{await fetch(url,{method:'POST',mode:'no-cors',body:new URLSearchParams({secret,result:reportText()})});sent[d]=true;write(mk,sent)}catch(e){console.warn('mail request failed',e)}finally{sending=false;const el=document.getElementById('petmailstatus');if(el)el.textContent=mailStatus()}}
+function mailStatus(){return !window.morningStore.get('morningSecret')?'メール：初回設定が必要':read(mk,{})[dateNow()]?'メール：送信リクエスト済み（受信は未確認）':'メール：全クリア後に自動送信'}
+function setup(){const s=prompt('お母さん：以前設定した合言葉を入力');if(s){window.morningStore.set('morningSecret',s);sendMail();home()}}
 const typeLabels=['ほのお','みず','かみなり','くさ','かぜ','こおり','ひかり','やみ'];
 const typeIcons=['🔥','💧','⚡','🌿','🌪️','❄️','✨','🌙'];
 const typeColors=['#e88b59','#65b4e0','#e5bb44','#81ba78','#7ebcc2','#9eb5df','#d8b760','#ad96d2'];
@@ -248,11 +259,11 @@ function growthRoadmap(n,finishedToday){
  return '<div class="pet-roadmap"><p class="road-next">'+next+'</p><p class="single-progress-label">せいちょう '+value+' / 14</p><p class="linear-current-text">★ いま '+value+' にちめ</p><div class="linear-growth" role="group" aria-label="1にち1マス、左から右へ進むせいちょうマップ">'+board+'</div><p class="growth-distance">'+(value===14?'ゴール！ さいしゅうしんか！':'ゴールまで あと '+(14-value)+' マス')+'</p><p class="road-note">1にちの ミッションを ぜんぶクリアで 1マス すすむよ！</p></div>';
 }
 function dailyStars(){
- const flags=isY?names.map((_,i)=>!!day.tasks[i]?.done):names.map((_,i)=>done.includes(i));
+ const flags=isY?names.map((_,i)=>!!(day.confirmedComplete||day.tasks[i]?.done)):names.map((_,i)=>done.includes(i));
  return '<div class="daily-stars"><span>きょうの クリア '+flags.filter(Boolean).length+'/'+flags.length+'</span><span aria-label="'+flags.filter(Boolean).length+'こ クリア">'+flags.map(f=>'<span class="daily-star '+(f?'earned':'')+'" aria-hidden="true">'+(f?'⭐':'☆')+'</span>').join(' ')+'</span></div>';
 }
 
-const base=home;home=function(){base();const full=completed(),grew=full&&advance(dateNow());reconcileGrowth();applyEncouragement(full);if(isY){const old=app.querySelectorAll('section');for(const s of old){if(s.textContent.includes('モンスターいくせい'))s.remove()}}else{app.querySelector('.big')?.remove();for(const p of app.querySelectorAll('p'))if(p.textContent.includes('ぼうけんした ひ'))p.remove()}
+const base=home;home=function(){base();const d=normalizeGrowthDay(dateNow());if(pet.days.includes(d)&&!completed()){if(isY){day.confirmedComplete=true;day.active=null;save()}else{done=[0,1,2,3,4];progress.active=null;save()}base()}const full=completed(),grew=full&&advance(dateNow());reconcileGrowth();applyEncouragement(full);if(isY){const old=app.querySelectorAll('section');for(const s of old){if(s.textContent.includes('モンスターいくせい'))s.remove()}}else{app.querySelector('.big')?.remove();for(const p of app.querySelectorAll('p'))if(p.textContent.includes('ぼうけんした ひ'))p.remove()}
 const n=pet.count,t=types[pet.order[0]],goal=n<3?3:n<7?7:14,finishedToday=n===0&&pet.days.includes(normalizeGrowthDay(dateNow()))&&pet.book.length>0;
 const hues=['#ef9c64','#83cce9','#f1c84f','#91c98a','#a4dfe6','#a1bceb','#e7c976','#b2a0e5'],typeIndex=finishedToday?pet.book[pet.book.length-1]:pet.order[0],color=hues[typeIndex];
 const growthMessages=['たまごから スタート！','ちいさな ひびが はいったよ！','ひびが ぐんと おおきくなった！','うまれたよ！','すこし おおきくなったよ！','きのうより げんきいっぱい！','もうすぐ しんかしそう！','やった！ しんかしたよ！','からだが おおきくなったよ！','ひかりが つよくなったよ！','パワーアップしたよ！','どんどん たくましくなった！','さいしゅうしんかまで あとすこし！','つぎの ミッションで さいしゅうしんか！'];
@@ -262,8 +273,42 @@ const points=[[17,24],[82,19],[10,63],[87,67],[32,8],[69,7],[27,87],[74,87]],spa
 const sparks=points.slice(0,sparkCount).map(([x,y],i)=>'<span style="left:'+x+'%;top:'+y+'%;--twist:'+(i%2?15:-12)+'deg">'+(i%3===0?'✨':'✦')+'</span>').join('');
 const creature=finishedToday?'<span class="pet-grown">'+face+'</span>':n<3?'<span class="pet-shell '+(n===2?'cracked':'')+'">'+(n>0?'<span class="egg-split"></span>':'')+(n===2?'<span class="egg-branch"></span><span class="egg-branch2"></span>':'')+'</span>':'<span class="pet-grown">'+face+'</span>';
 const progressN=finishedToday?14:n;
-const box=document.createElement('section');box.className='petbox';box.innerHTML=`<h2>${finishedToday?'そだった モンスター 1ぴき':'いま そだてている 1ぴき'}</h2>${growthRoadmap(n,finishedToday)}<div class="pet-stage ${n>=3||finishedToday?'has-aura':''}" style="--egg-color:${n===2?color:'#e5c39c'};--aura:${color};--glow:${finishedToday?1:Math.min(.9,.25+n*.05)};--pet-size:${size}px"><div class="pet-sparkles" aria-hidden="true">${sparks}</div><div class="petegg petmotion" role="button" tabindex="0" aria-label="モンスターをタッチ">${creature}</div></div><p class="creature-name">${n<3&&!finishedToday?'ひみつの たまご':monsterNames[typeIndex]}</p><p class="pet-growth-msg">${finishedToday?'🏆 さいしゅうしんか！ ずかんに とうろく！ つぎは あたらしい たまごだよ。':growthMessages[n]}</p><h2>${full?'🎉 きょうも ぜんぶクリア！':'きょうも そだてよう！'}</h2><button class="petbook">📖 ずかん ${new Set(pet.book).size}/8</button><details><summary>おうちの人：成長記録の確認・復元</summary><p>日付が確認できた全クリア記録：${pet.days.length} 日</p><p>成長ポイント：${growthTotal()}（うち今回の応援ボーナス ${pet.encouragement20261222?.points||0}）</p><p>過去のがんばり：${recoveryFloor}日分を目安に復元（12月20日まで・日付は未確認）</p><p>日付が確認できた記録：${pet.days.length?pet.days.join('、'):'この端末には日付の記録がありません'}</p><button class="petrestore">記録にない全クリア日を追加</button></details><details><summary>おうちの人：メール設定</summary><p id="petmailstatus">${mailStatus()}</p><button class="petsetup">合言葉を設定</button><button class="petretry">今日のメールを再送</button></details>`;app.querySelector('h1').insertAdjacentHTML('afterend',dailyStars());app.querySelector('.daily-stars').after(box);const e=box.querySelector('.petegg');e.onclick=()=>{e.classList.remove('petmotion','petjump');void e.offsetWidth;e.classList.add('petjump');setTimeout(()=>{e.classList.remove('petjump');e.classList.add('petmotion')},1500)};e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')e.click()};box.querySelector('.petbook').onclick=book;box.querySelector('.petrestore').onclick=restoreGrowthDates;box.querySelector('.petsetup').onclick=setup;box.querySelector('.petretry').onclick=()=>{if(confirm('重複して届く可能性があります。再送しますか？'))sendMail(true)};if(full)sendMail()};home();
+const box=document.createElement('section');box.className='petbox';box.innerHTML=`<h2>${finishedToday?'そだった モンスター 1ぴき':'いま そだてている 1ぴき'}</h2>${growthRoadmap(n,finishedToday)}<div class="pet-stage ${n>=3||finishedToday?'has-aura':''}" style="--egg-color:${n===2?color:'#e5c39c'};--aura:${color};--glow:${finishedToday?1:Math.min(.9,.25+n*.05)};--pet-size:${size}px"><div class="pet-sparkles" aria-hidden="true">${sparks}</div><div class="petegg petmotion" role="button" tabindex="0" aria-label="モンスターをタッチ">${creature}</div></div><p class="creature-name">${n<3&&!finishedToday?'ひみつの たまご':monsterNames[typeIndex]}</p><p class="pet-growth-msg">${finishedToday?'🏆 さいしゅうしんか！ ずかんに とうろく！ つぎは あたらしい たまごだよ。':growthMessages[n]}</p><h2>${full?'✅ きょうは もう ぜんぶクリア！':'きょうも そだてよう！'}</h2><button class="petbook">📖 ずかん ${new Set(pet.book).size}/8</button><details><summary>おうちの人：成長記録の確認・復元</summary><p>日付が確認できた全クリア記録：${pet.days.length} 日</p><p>保存：${window.morningStore.status()}</p><p>成長ポイント：${growthTotal()}（うち今回の応援ボーナス ${pet.encouragement20261222?.points||0}）</p><p>過去のがんばり：${recoveryFloor}日分を目安に復元（12月20日まで・日付は未確認）</p><p>日付が確認できた記録：${pet.days.length?pet.days.join('、'):'この端末には日付の記録がありません'}</p><button class="petrestore">記録にない全クリア日を追加</button></details><details><summary>おうちの人：メール設定</summary><p id="petmailstatus">${mailStatus()}</p><button class="petsetup">合言葉を設定</button><button class="petretry">今日のメールを再送</button></details>`;app.querySelector('h1').insertAdjacentHTML('afterend',dailyStars());app.querySelector('.daily-stars').after(box);const e=box.querySelector('.petegg');e.onclick=()=>{e.classList.remove('petmotion','petjump');void e.offsetWidth;e.classList.add('petjump');setTimeout(()=>{e.classList.remove('petjump');e.classList.add('petmotion')},1500)};e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' ')e.click()};box.querySelector('.petbook').onclick=book;box.querySelector('.petrestore').onclick=restoreGrowthDates;box.querySelector('.petsetup').onclick=setup;box.querySelector('.petretry').onclick=()=>{if(confirm('重複して届く可能性があります。再送しますか？'))sendMail(true)};if(full)sendMail()};home();
 })();
 
-if(Number.isInteger(resumeTask)&&progress.tasks[resumeTask])start(resumeTask);
+if(Number.isInteger(resumeTask)&&!done.includes(resumeTask)&&progress.tasks[resumeTask])start(resumeTask);
+</script><script>
+(function(){
+ const appId="haruto",petKey="morning-pet-v3-陽人",mailKey="morning-mail-v3-陽人",cache=new Map(),dbName='morning-durable-v1-'+appId, stamp='morning-backup-stamp-'+appId+':';
+ let idb=null,storageOK=true;
+ function own(k){return k===petKey||k===mailKey||k.startsWith('haruto-')}
+ function localGet(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return null}}
+ function localSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){storageOK=false;return false}}
+ function backup(k,v,ts){if(!idb||!own(k))return;try{const tx=idb.transaction('records','readwrite');tx.objectStore('records').put({key:k,value:v,ts});tx.onerror=()=>console.warn('backup write failed',tx.error)}catch(e){console.warn('backup write failed',e)}}
+ window.morningStore={
+  get(k){if(cache.has(k))return cache.get(k).value;return localGet(k)},
+  set(k,v){v=String(v);const ts=Date.now();cache.set(k,{key:k,value:v,ts});const ok=localSet(k,v);if(own(k)){if(ok)localSet(stamp+k,String(ts));backup(k,v,ts)}if(!ok&&!idb)throw Error('no durable storage')},
+  keys(){let keys=[...cache.keys()];try{for(let n=0;n<localStorage.length;n++)keys.push(localStorage.key(n))}catch(e){}return [...new Set(keys.filter(Boolean))]},
+  status(){return idb&&storageOK?'ブラウザ内の2種類の保存先を使用':idb?'ブラウザ内の予備保存を使用':storageOK?'ブラウザ内に保存':'端末の保存が利用できません'}
+ };
+ function start(){const src=document.getElementById('morning-source');const run=document.createElement('script');run.textContent=src.textContent;document.body.appendChild(run)}
+ let finished=false;
+ function finish(){if(finished)return;finished=true;start()}
+ const fallback=setTimeout(finish,3000);
+ try{
+  const r=indexedDB.open(dbName,1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('records'))d.createObjectStore('records',{keyPath:'key'})};
+  r.onerror=()=>{clearTimeout(fallback);finish()};
+  r.onblocked=()=>{clearTimeout(fallback);finish()};
+  r.onsuccess=()=>{
+   if(finished){r.result.close();return}
+   idb=r.result;
+   try{
+    const req=idb.transaction('records','readonly').objectStore('records').getAll();
+    req.onsuccess=()=>{if(finished)return;for(const rec of req.result){if(!own(rec.key))continue;const local=localGet(rec.key),t=Number(localGet(stamp+rec.key)||0);if(local===null||rec.ts>t&&t>0){localSet(rec.key,rec.value);localSet(stamp+rec.key,String(rec.ts));cache.set(rec.key,rec)}else{cache.set(rec.key,{key:rec.key,value:local,ts:Math.max(t,rec.ts)})}}clearTimeout(fallback);finish()};
+    req.onerror=()=>{clearTimeout(fallback);finish()};
+   }catch(e){clearTimeout(fallback);finish()}
+  }
+ }catch(e){clearTimeout(fallback);finish()}
+})();
 </script></html>
